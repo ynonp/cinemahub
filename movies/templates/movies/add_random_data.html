@@ -1,0 +1,55 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Add Random Data – CinemaHub{% endblock %}
+
+{% block content %}
+<style>
+    .form-card {
+        background: #16213e;
+        border-radius: 8px;
+        padding: 2rem;
+        max-width: 420px;
+        margin: 2rem auto;
+        border: 1px solid #0f3460;
+    }
+    .form-card h2 { color: #e94560; margin-bottom: 1rem; }
+    .form-card p { color: #aaa; margin-bottom: 1.5rem; font-size: 0.95rem; line-height: 1.5; }
+    label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+    input[type="number"] {
+        width: 100%;
+        padding: 0.6rem 0.8rem;
+        border-radius: 4px;
+        border: 1px solid #0f3460;
+        background: #1a1a2e;
+        color: #e0e0e0;
+        font-size: 1rem;
+        margin-bottom: 1.25rem;
+    }
+    button[type="submit"] {
+        width: 100%;
+        padding: 0.75rem;
+        background: #e94560;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    button[type="submit"]:hover { background: #c73652; }
+    .back { display: block; text-align: center; margin-top: 1rem; color: #aaa; font-size: 0.9rem; }
+    .back a { color: #a0c4ff; }
+</style>
+
+<div class="form-card">
+    <h2>🎲 Add Random Data</h2>
+    <p>Select how many random movies to create. Each movie will be given <strong>2 reviews</strong>.</p>
+    <form method="post">
+        {% csrf_token %}
+        <label for="count">Number of movies to create:</label>
+        <input type="number" id="count" name="count" value="5" min="1" max="100">
+        <button type="submit">Create Movies</button>
+    </form>
+    <div class="back"><a href="{% url 'homepage' %}">← Back to homepage</a></div>
+</div>
+{% endblock %}

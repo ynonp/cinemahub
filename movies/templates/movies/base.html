@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CinemaHub{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #1a1a2e; color: #e0e0e0; min-height: 100vh; }
+        header { background: #16213e; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+        header h1 { color: #e94560; font-size: 1.8rem; }
+        header a { color: #e94560; text-decoration: none; font-weight: bold; }
+        header a:hover { text-decoration: underline; }
+        main { padding: 2rem; max-width: 1000px; margin: 0 auto; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'homepage' %}">🎬 CinemaHub</a></h1>
+        <a href="{% url 'add_random_data' %}">+ Add Random Data</a>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
