@@ -48,11 +48,6 @@ cinemahub/
    pip install -r requirements.txt
    ```
 
-   Or install Django directly:
-   ```bash
-   pip install django
-   ```
-
 3. **Run database migrations**:
    ```bash
    python manage.py migrate
@@ -82,6 +77,26 @@ This creates:
 - "Whispers in the Wind" (2019)
 
 Each movie comes with 4 reviews from different reviewers.
+
+### Replant (Flush + Seed)
+
+Flush all data and re-seed with fresh data in one command:
+
+```bash
+python manage.py replant
+```
+
+This is equivalent to running `flush` followed by `seed`.
+
+### Replant (Flush + Seed)
+
+Completely reset the database and re-seed with fresh data:
+
+```bash
+python manage.py replant
+```
+
+This command flushes all data from the database and then runs the seed command.
 
 ### Add Random Test Data
 

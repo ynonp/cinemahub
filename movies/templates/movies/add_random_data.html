@@ -47,7 +47,7 @@
     <form method="post">
         {% csrf_token %}
         <label for="count">Number of movies to create:</label>
-        <input type="number" id="count" name="count" value="5" min="1" max="100">
+        <input type="number" id="count" name="count" value="5" min="1" >
         <button type="submit">Create Movies</button>
     </form>
     <div class="back"><a href="{% url 'homepage' %}">← Back to homepage</a></div>

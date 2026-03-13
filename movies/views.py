@@ -69,7 +69,7 @@ SAMPLE_REVIEW_TEXTS = [
 
 
 def homepage(request):
-    movies = Movie.objects.annotate(review_count=Count('reviews')).order_by('-created_at')
+    movies = Movie.objects.order_by('-created_at')
     return render(request, 'movies/homepage.html', {'movies': movies})
 
 
@@ -77,7 +77,7 @@ def add_random_data(request):
     if request.method == 'POST':
         try:
             count = int(request.POST.get('count', 1))
-            count = max(1, min(count, 100))
+            count = max(1, count)
         except (ValueError, TypeError):
             count = 1
 

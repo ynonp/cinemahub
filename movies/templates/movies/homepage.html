@@ -30,7 +30,7 @@
             <h3>{{ movie.title }}</h3>
             <div class="year">{{ movie.release_year }}</div>
             <div class="desc">{{ movie.description }}</div>
-            <div class="reviews">💬 {{ movie.review_count }} review{{ movie.review_count|pluralize }}</div>
+            <div class="reviews">💬 {{ movie.reviews.count }} reviews</div>
         </div>
         {% endfor %}
     </div>
