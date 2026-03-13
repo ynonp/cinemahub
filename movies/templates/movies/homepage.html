@@ -1,0 +1,40 @@
+{% extends "movies/base.html" %}
+
+{% block title %}Movies – CinemaHub{% endblock %}
+
+{% block content %}
+<style>
+    h2 { margin-bottom: 1.5rem; color: #e94560; }
+    .movie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .movie-card {
+        background: #16213e;
+        border-radius: 8px;
+        padding: 1.25rem;
+        border: 1px solid #0f3460;
+        transition: transform 0.2s;
+    }
+    .movie-card:hover { transform: translateY(-4px); }
+    .movie-card h3 { color: #e94560; margin-bottom: 0.5rem; font-size: 1.1rem; }
+    .movie-card .year { font-size: 0.85rem; color: #888; margin-bottom: 0.5rem; }
+    .movie-card .desc { font-size: 0.9rem; margin-bottom: 0.75rem; line-height: 1.5; }
+    .movie-card .reviews { font-size: 0.85rem; color: #a0c4ff; font-weight: bold; }
+    .empty { text-align: center; color: #888; padding: 3rem 0; font-size: 1.1rem; }
+</style>
+
+<h2>🎥 Movies</h2>
+
+{% if movies %}
+    <div class="movie-grid">
+        {% for movie in movies %}
+        <div class="movie-card">
+            <h3>{{ movie.title }}</h3>
+            <div class="year">{{ movie.release_year }}</div>
+            <div class="desc">{{ movie.description }}</div>
+            <div class="reviews">💬 {{ movie.review_count }} review{{ movie.review_count|pluralize }}</div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty">No movies yet. <a href="{% url 'add_random_data' %}" style="color:#e94560;">Add some random data!</a></div>
+{% endif %}
+{% endblock %}
